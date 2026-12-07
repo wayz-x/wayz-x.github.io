@@ -40,3 +40,11 @@ function handleKeyPress(e){
   function alert(alert) {
     document.getElementById("result").innerHTML = '<p class="alert">'+alert+'</p>';
   }
+
+  $(document).ready(function () {
+  $(document).on('click', '.pol', function (e) {
+    e.preventDefault();
+    $('.pol').removeClass('active').addClass('bordered');
+    $(this).removeClass('bordered').addClass('active');
+  });
+});

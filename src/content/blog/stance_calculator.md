@@ -23,7 +23,7 @@ headerTitle: "Ширина стойки"
 
 Либо воспользоваться нашим **калькулятором ширины** стойки:
 
-<div class="mt-lg-0  mb-4 col-lg-8 col-md-10 mx-auto col-12" data-aos="fade-up" data-aos-delay="100" id="stance_calc">
+<div class="aos-init aos-animate mb-2" data-aos="fade-up" data-aos-delay="100" id="stance_calc">
 <div class="team-thumb"> <img src="/images/blog/stance.png" style="touch-action: pinch-zoom" alt="Ширина стойки">
 <div class="team-info d-flex flex-column">
 <h3>Калькулятор стойки</h3>

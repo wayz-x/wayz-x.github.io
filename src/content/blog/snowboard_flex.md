@@ -23,7 +23,7 @@ headerTitle: "Жесткость и ростовка сноуборда"
 
 Если найти информацию от производителя не удалось можно воспользоваться нашим калькулятором ростовки:
 
-<div class="mt-lg-4 mb-lg-4 mb-4 col-lg-8 col-md-10 mx-auto col-12" data-aos="fade-up" data-aos-delay="100" id="stance_calc">
+<div class="aos-init aos-animate mb-2" data-aos="fade-up" data-aos-delay="100" id="stance_calc">
 <div class="team-thumb"> 
 <div class="team-info d-flex flex-column">
 <h3>Калькулятор ростовки</h3>
