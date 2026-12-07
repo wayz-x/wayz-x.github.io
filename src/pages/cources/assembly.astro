@@ -1,0 +1,146 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { siteData } from '../../data/site';
+const { contacts } = siteData;
+const { prices } = siteData;
+---
+
+<PageLayout
+  title="Сборный курс | Сноуборд школа | Алматы"
+  description="Выбери свой курс! С нуля до карвинга и фрирайда! Сноуборд школа WayzX | Алматы"
+  ogImage="og-assembly.png"
+>
+<section class="about section" id="section-about">
+    <div class="container">
+      <div class="row">
+        <div class="mt-lg-5 mb-lg-0 mb-4 col-lg-4 col-md-4 mx-auto col-12">
+          <div class="team-thumb"> <img src="/images/cources/vertical-assembly.webp" class="img-fluid" alt="Trainer"
+              id="assembly-img">
+          </div>
+        </div>
+        <div class="ml-lg-auto col-lg-7 col-md-8 mx-auto col-12">
+          <h2>Сборный курс</h2>
+          <div class="mb-3">
+              <h5 class="mb-0">{prices.courseDay1}</h5>
+              <small><i>за один день обучения</i></small>
+          </div>          
+          <h4 class="mb-2"><a href="#" class="drop"><i class="fa fa-minus mr-2"></i></a>Что такое сборный курс?</h4>
+          <div class="mb-05">
+            <p>Это курс по сноуборду, где финальная стоимость зависит от количества участников. Чем больше участников, тем ниже цена на курс.</p>
+            <hr class="solid">
+          </div>
+          <h4 class="mb-2"><a href="#" class="drop"><i class="fa fa-minus mr-2"></i></a>Стоимость</h4>
+          <p><small><i>цены указаны с человека, за один день обучения</i></small></p>
+          <div class="mb-0">
+            <table class="table cource mb-05">
+            <tbody>
+              <tr>
+                <td>
+                  <p><i class="fa fa-user-group icon-mark mr-2"></i> Группа</p>
+                </td>
+                <td>
+                  <p class="align-items-end">Стоимость</p>
+                </td>
+                <td>
+                  <p class="align-items-end">Выгода</p>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <p><i class="fa fa-user icon-mark mr-2"></i> х4</p>
+                </td>
+                <td>
+                  <p class="align-items-end">37 500&nbsp;₸</p>
+                </td>
+                <td>
+                  <p class="align-items-end">0%</p>
+                  </td>
+              </tr>
+              <tr>
+                <td>
+                  <p><i class="fa fa-user icon-mark mr-2"></i> х5</p>
+                </td>
+                <td>
+                  <p class="align-items-end">30 000&nbsp;₸</p>
+                </td>
+                <td>
+                  <p class="align-items-end">20%</p>
+                  </td>
+              </tr>
+              <tr>
+                <td>
+                  <p><i class="fa fa-user icon-mark mr-2"></i> х6</p>
+                </td>
+                <td>
+                  <p class="align-items-end">25 000&nbsp;₸</p>
+                </td>
+                <td>
+                  <p class="align-items-end">33%</p>
+                  </td>
+              </tr>
+              <tr>
+                <td>
+                  <p><i class="fa fa-user icon-mark mr-2"></i> х7</p>
+                </td>
+                <td>
+                  <p class="align-items-end">21 500&nbsp;₸</p>
+                </td>
+                <td>
+                  <p class="align-items-end">43%</p>
+                  </td>
+              </tr>
+              <tr>
+                <td>
+                  <p><i class="fa fa-user icon-mark mr-2"></i> х8</p>
+                </td>
+                <td>
+                  <p class="align-items-end">18 750&nbsp;₸</p>
+                </td>
+                <td>
+                  <p class="align-items-end">50%</p>
+                  </td>
+              </tr>
+            </tbody>
+          </table>
+            <p><small><i>*подъёмник, снаряжение и&nbsp;проживание в&nbsp;стоимость не входят</i></small></p>
+            <hr class="solid">
+          </div>
+          <h4 class="mb-2"><a href="#" class="drop"><i class="fa fa-minus mr-2"></i></a>Условия участия</h4>
+          <div class="mb-05 dots">
+            <p>Курс подтверждаем от 4 человек.
+                <br><small><i>Если группа менее 4 человек, можем сделать мини-курс.</i></small>
+            </p>
+            <p>Максимальное количество в группе – 8 человек.</p>
+            <p>Группы формируются по уровню катания.</p>
+            <hr class="solid">
+          </div>
+
+          <h4 class="mb-2"><a href="#" class="drop"><i class="fa fa-minus mr-2"></i></a>Как записаться</h4>
+          <div class="mb-05">
+            <p><i class="ic ic-board icon-mark mr-2"></i>Выбери на какой курс ты хочешь</p>
+            <p><i class="ic ic-shield icon-mark mr-2"></i>Подпишись на Telegram канал где собираем группы</p>
+            <p><i class="ic ic-shield icon-mark mr-2"></i>Или собери группу из своих друзей</p>
+            <p><i class="ic ic-shield icon-mark mr-2"></i>При подтверждении курса оплати 50% от стоимости</p>
+            <p><i class="ic ic-star icon-mark mr-2"></i>Не проспи день курса</p>
+          </div>
+          <div class="mt-3">
+              <a href="https://wa.me/+77073700853?text=Привет! Хочу записаться на сборный курс по сноуборду!"
+                class="btn custom-btn bg-color mb-4" aria-label="WhatsApp" target="_blank"><i class="fa fa-whatsapp"
+                  style="font-size: 30px; padding-right: 8px; vertical-align: sub;"></i>Записаться</a>
+              <a href="https://wayzx.t.me" class="btn custom-btn bg-color ml-2 mb-4" aria-label="Telegram" target="_blank"><i
+                  class="fa fa-telegram" style="font-size: 28px"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Fragment slot="scripts">
+    <script src="/js/tooltip.js" is:inline></script>
+    <!-- <script is:inline>
+    $(document).ready(function () {
+      $('#base').addClass("selected");
+    });
+  </script> -->
+  </Fragment>
+</PageLayout>

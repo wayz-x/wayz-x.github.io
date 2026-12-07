@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+
+const posts = (await getCollection('blog')).sort((a, b) => {
+  if (a.data.order != null && b.data.order != null) {
+    return a.data.order - b.data.order;
+  }
+  const timeA = a.data.date ? a.data.date.getTime() : 0;
+  const timeB = b.data.date ? b.data.date.getTime() : 0;
+  return timeB - timeA;
+});
+
+const title = 'Статьи | Сноуборд школа | Алматы';
+const description = 'Инструкторы по сноуборду в Алматы';
+const ogImage = 'blog/stance-title.png';
+---
+
+<PageLayout
+  title={title}
+  description={description}
+  ogImage={ogImage}
+>
+  <section class="about section" id="stance">
+    <div class="container">
+      <div class="col-lg-12 col-12 text-center mb-5">
+        <h6 data-aos="fade-up">всё в одном месте</h6>
+        <h2 data-aos="fade-up" data-aos-delay="200">ПОЛЕЗНЫЕ СТАТЬИ</h2>
+      </div>
+      <div class="row justify-content-center" id="news-list">
+        {posts.map((post) => {
+          const imgSrc = post.data.image ?? `/images/${post.data.ogImage}`;
+          const cardTitle = post.data.ogTitle || post.data.title;
+
+          return (
+            <div class="col-lg-4 col-md-6 col-12 mb-4">
+              <div class="class-thumb h-100">
+                <a href={`/blog/${post.id}`}>
+                  <img src={imgSrc} class="img-fluid" alt={cardTitle} />
+                </a>
+                <div class="class-info">
+                  <h5 class="mb-1">
+                    <a href={`/blog/${post.id}`} set:html={cardTitle} />
+                  </h5>
+                  <p class="mt-2" set:html={post.data.ogDescription} />
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <Fragment slot="scripts">
+    <script src="/js/tipograf.js" is:inline></script>
+  </Fragment>
+</PageLayout>

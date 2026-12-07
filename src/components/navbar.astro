@@ -1,0 +1,71 @@
+---
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+
+const items = [
+  { id: 'newbie', label: 'Начинающий', href: '/cources/newbie' },
+  { id: 'base', label: 'Повороты', href: '/cources/base' },
+  { id: 'upper', label: 'Малый радиус', href: '/cources/upper' },
+  { id: 'carving', label: 'Карвинг', href: '/cources/carving' },
+  { id: 'tech', label: 'Техничка', href: '/cources/technics' },
+  { id: 'video', label: 'Видеокурс', href: '/cources/video' },
+  { id: 'blog', label: 'Статьи', href: '/blog' }
+];
+---
+
+<span></span>
+<button
+  class="navbar-toggler"
+  type="button"
+  data-toggle="collapse"
+  data-target="#navbarNav"
+  aria-controls="navbarNav"
+  aria-expanded="false"
+  aria-label="Toggle navigation"
+>
+  <div class="row justify-content-end">
+    <span class="button-label">Наши курсы</span>
+    <span class="navbar-toggler-icon"></span>
+  </div>
+</button>
+
+<div class="collapse navbar-collapse" id="navbarNav">
+  <ul class="navbar-nav m-auto mt-2 mt-lg-0">
+    {items.map((item) => {
+      const targetPath = item.href.replace(/\/+$/, '') || '/';
+      const isActive = currentPath === targetPath;
+
+      return (
+        <li class="tm-paging-item" id={item.id}>
+          <a
+            href={item.href}
+            class:list={['tm-paging-link', { selected: isActive }]}
+            aria-current={isActive ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</div>
+
+
+
+<!-- <span></span>
+<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+  <div class="row justify-content-end"><span class="button-label">Наши курсы</span>
+  <span class="navbar-toggler-icon"></span></div>
+</button>
+
+<div class="collapse navbar-collapse" id="navbarNav">
+  <ul class="navbar-nav m-auto mt-2 mt-lg-0">
+    <li class="tm-paging-item" id="newbie"><a href="/cources/newbie" class="tm-paging-link">Начинающий</a></li>
+    <li class="tm-paging-item" id="upper"><a href="/cources/base" class="tm-paging-link">Повороты</a></li>
+    <li class="tm-paging-item" id="carving"><a href="/cources/carving" class="tm-paging-link">Карвинг</a></li>
+    <li class="tm-paging-item" id="tech"><a href="/cources/technics" class="tm-paging-link">Техничка</a></li>
+    <li class="tm-paging-item" id="video"><a href="/cources/video" class="tm-paging-link">Видеокурс</a></li>
+     <li class="tm-paging-item"><a href="/cources/base" class="tm-paging-link" id="base">База</a></li> 
+    <li class="tm-paging-item"><a href="/cources/uneven" class="tm-paging-link" id="uneven">Бугры</a></li>
+     <li class="tm-paging-item"><a href="/cources/flat" class="tm-paging-link" id="flat">Фристайл</a></li>
+  </ul>    
+</div> -->

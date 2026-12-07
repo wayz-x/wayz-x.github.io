@@ -1,0 +1,30 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Header from '../components/header.astro';
+import Navbar from '../components/navbar.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const { title, description, ogImage } = Astro.props;
+---
+
+<BaseLayout 
+    title={title}
+    description={description}
+    ogImage={ogImage}
+>
+  <header class="feature" id="header">
+    <Header />
+  </header>
+  <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top" id="navbar">
+    <Navbar />
+  </nav>
+
+
+  <slot />
+  <slot name="scripts" slot="scripts" />
+</BaseLayout>

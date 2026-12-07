@@ -1,0 +1,74 @@
+---
+import { getEntry } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import { siteData } from '../../data/site';
+const { contacts, prices } = siteData;
+
+const course = await getEntry('videoCources', 'video');
+if (!course) {
+  throw new Error('Не найден файл записи "video" в коллекции videoCources');
+}
+
+const { data } = course;
+---
+
+<PageLayout 
+  title={`Курс "${data.title}" | Сноуборд школа | Алматы`} 
+  description={data.description}
+  ogImage={data.ogImage}
+>
+  <section class="class section">
+    <div class="container" id="faq">
+      <div class="row justify-content-center">
+        <div class="col-lg-12 col-12 text-center mb-2">
+          {data.headerSub && <h6 data-aos="fade-up">{data.headerSub}</h6>}
+          {data.headerTitle && (
+            <h1 class="mt-0" data-aos="fade-up" data-aos-delay="200">{data.headerTitle}</h1>
+          )}
+          {data.headerDesc && (
+            <p data-aos="fade-up" data-aos-delay="400" set:html={data.headerDesc} />
+          )}
+        </div>
+
+        <div class="col-lg-8 col-12 mb-5">
+          {data.lessons.map((lesson) => (
+            <>
+              <hr class="solid" />
+              <a href="#" class="drop">
+                <div>
+                  <h5 class="mt-0 mb-0">
+                    <i class="fa fa-caret-right mr-2" />
+                    Урок {lesson.num}
+                  </h5>
+                  <p>{lesson.title}</p>
+                </div>
+              </a>
+              <div class="mb-05 mb-3 hidden">
+                <p>{lesson.desc}</p>
+                <iframe
+                  width="315"
+                  height="560"
+                  src={`https://www.youtube.com/embed/${lesson.videoId}`}
+                  title={lesson.title}
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                />
+              </div>
+            </>
+          ))}
+          <hr class="solid" />
+        </div>
+      </div>
+    </div>
+  </section>
+  <Fragment slot="scripts">
+    <script src="/js/tooltip.js" is:inline></script>
+    <!-- <script is:inline>
+    $(document).ready(function () {
+      $('#base').addClass("selected");
+    });
+  </script> -->
+  </Fragment>
+</PageLayout>

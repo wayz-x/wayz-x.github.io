@@ -1,0 +1,53 @@
+---
+import { getCollection, render } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { data } = post;
+const { Content } = await render(post);
+---
+
+<PageLayout
+  title={data.title}
+  description={data.description}
+  ogImage={data.ogImage}
+>
+  <section class="about section blogPages" id="stance">
+    <div class="container">
+      <div>
+        <div class="mt-lg-5 mb-lg-0 mb-4 col-lg-8 col-md-10 mx-auto col-12">
+          {data.headerTitle && (
+            <h2 class="mb-4" data-aos="fade-up" data-aos-delay="300" set:html={data.headerTitle} />
+          )}
+
+          <Content />
+        </div>
+
+        <div class="mt-4 center">
+          <a href="/blog" class="btn custom-btn bordered">Все статьи</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Fragment slot="scripts">
+    <script src="/js/tipograf.js" is:inline></script>
+    {post.id === 'snowboard_flex' && (
+      <script src="/js/calc-len.js" is:inline></script>
+    )}
+    {post.id === 'stance_calculator' && (
+      <>
+        <script src="/js/calc.js" is:inline></script>
+        <script src="/js/modernizr-touch.js" is:inline></script>
+      </>
+    )}
+  </Fragment>
+</PageLayout>
